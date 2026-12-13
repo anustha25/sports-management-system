@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>My Profile</title>
+
+
+    <style>
+
+        *{
+            box-sizing:border-box;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+
+        body{
+
+            margin:0;
+            background:#f1f3f6;
+
+        }
+
+
+
+        .header{
+
+            background:#2874f0;
+
+            color:white;
+
+            padding:20px;
+
+            text-align:center;
+
+        }
+
+
+
+        .profile-card{
+
+            width:500px;
+
+            max-width:90%;
+
+            margin:40px auto;
+
+            background:white;
+
+            padding:30px;
+
+            border-radius:20px;
+
+            box-shadow:0 10px 25px #ccc;
+
+        }
+
+
+
+        .profile-img{
+
+            width:100px;
+
+            height:100px;
+
+            background:#2874f0;
+
+            color:white;
+
+            border-radius:50%;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            font-size:35px;
+
+            margin:auto;
+
+        }
+
+
+
+        h2{
+
+            text-align:center;
+
+            color:#2874f0;
+
+        }
+
+
+
+        .details{
+
+            margin-top:25px;
+
+            font-size:17px;
+
+            line-height:35px;
+
+        }
+
+
+
+        .details span{
+
+            font-weight:bold;
+
+        }
+
+
+
+        button{
+
+            width:100%;
+
+            padding:12px;
+
+            margin-top:15px;
+
+            border:none;
+
+            border-radius:8px;
+
+            background:#2874f0;
+
+            color:white;
+
+            cursor:pointer;
+
+            font-size:16px;
+
+        }
+
+
+
+        button:hover{
+
+            background:#1256c0;
+
+        }
+
+
+
+    </style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="header">
+
+    <h2>
+        My Profile
+    </h2>
+
+</div>
+
+
+
+
+<div class="profile-card">
+
+
+
+    <div class="profile-img">
+
+        USER
+
+    </div>
+
+
+
+    <h2 id="profileName">
+        Loading...
+    </h2>
+
+
+
+
+    <div class="details" id="profileData">
+
+        Loading profile...
+
+    </div>
+
+
+
+
+    <button onclick="editProfile()">
+
+        Edit Profile
+
+    </button>
+
+
+
+    <button onclick="backDashboard()">
+
+        Back To Dashboard
+
+    </button>
+
+
+
+</div>
+
+
+
+
+
+
+<script>
+
+
+    let user =
+    JSON.parse(localStorage.getItem("user"));
+
+
+
+    if(user==null){
+
+    window.location.href="login.html";
+
+    }
+
+
+
+
+    fetch("http://localhost:8080/api/profile/user/" + user.id)
+
+
+
+    .then(response=>response.json())
+
+
+
+    .then(profile=>{
+
+
+
+    document.getElementById("profileName").innerHTML =
+    profile.name;
+
+
+
+
+    document.getElementById("profileData").innerHTML =
+
+
+
+    `
+    <span>Name:</span> ${profile.name}<br>
+
+    <span>Age:</span> ${profile.age}<br>
+
+    <span>Gender:</span> ${profile.gender}<br>
+
+    <span>Phone:</span> ${profile.phone}<br>
+
+    <span>Sport:</span> ${profile.sport}<br>
+
+    <span>Category:</span> ${profile.category}<br>
+
+    <span>Position:</span> ${profile.position}<br>
+
+    <span>Experience:</span> ${profile.experience} Years<br>
+
+    <span>Achievement:</span> ${profile.achievement}
+
+    `;
+
+
+
+    })
+
+
+
+    .catch(error=>{
+
+
+    console.log(error);
+
+
+    document.getElementById("profileData").innerHTML =
+
+    "No Profile Found";
+
+
+    });
+
+
+
+
+
+
+    function backDashboard(){
+
+
+    window.location.href="dashboard.html";
+
+
+    }
+
+
+
+
+
+    function editProfile(){
+
+
+    alert("Edit Profile Coming Soon");
+
+
+    }
+
+
+
+</script>
+
+
+
+</body>
+
+
+</html>

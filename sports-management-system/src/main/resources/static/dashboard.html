@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Sports Management Dashboard</title>
+
+
+    <style>
+
+        *{
+            box-sizing:border-box;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+
+        body{
+
+            margin:0;
+            background:#f1f3f6;
+
+        }
+
+
+        .header{
+
+            background:#2874f0;
+            color:white;
+
+            padding:20px 30px;
+
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+
+        }
+
+
+        .header h2{
+
+            margin:0;
+
+        }
+
+
+        .logout{
+
+            background:white;
+            color:#2874f0;
+
+            border:none;
+
+            padding:10px 20px;
+
+            border-radius:20px;
+
+            cursor:pointer;
+
+        }
+
+
+
+        .container{
+
+            padding:30px;
+
+        }
+
+
+
+        .welcome{
+
+            background:white;
+
+            padding:25px;
+
+            border-radius:15px;
+
+            box-shadow:0 5px 15px #ccc;
+
+            margin-bottom:30px;
+
+        }
+
+
+
+        .cards{
+
+            display:grid;
+
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+            gap:25px;
+
+        }
+
+
+
+        .card{
+
+            background:white;
+
+            padding:25px;
+
+            text-align:center;
+
+            border-radius:15px;
+
+            box-shadow:0 5px 15px #ccc;
+
+        }
+
+
+
+        .card:hover{
+
+            transform:translateY(-5px);
+
+        }
+
+
+
+        .icon{
+
+            font-size:40px;
+
+        }
+
+
+
+        .card h3{
+
+            color:#2874f0;
+
+        }
+
+
+
+        .card button{
+
+            background:#2874f0;
+
+            color:white;
+
+            border:none;
+
+            padding:10px 25px;
+
+            border-radius:8px;
+
+            cursor:pointer;
+
+        }
+
+
+    </style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="header">
+
+
+    <h2>
+        Sports Management
+    </h2>
+
+
+
+    <button class="logout" onclick="logout()">
+
+        Logout
+
+    </button>
+
+
+</div>
+
+
+
+
+
+<div class="container">
+
+
+
+    <div class="welcome">
+
+
+        <h2>
+
+            Welcome <span id="username"></span>
+
+        </h2>
+
+
+        <p>
+            Manage your sports profile and activities.
+
+        </p>
+
+
+    </div>
+
+
+
+
+
+    <div class="cards">
+
+
+
+
+
+        <div class="card">
+
+            <div class="icon">
+                👤
+            </div>
+
+
+            <h3>
+                My Profile
+            </h3>
+
+
+            <p>
+                View your details
+            </p>
+
+
+            <button onclick="openProfile()">
+
+                View
+
+            </button>
+
+
+        </div>
+
+
+
+
+
+
+        <div class="card">
+
+
+            <div class="icon">
+                🏆
+            </div>
+
+
+            <h3>
+                Achievements
+            </h3>
+
+
+            <p>
+                Your awards and records
+            </p>
+
+
+            <button onclick="openAchievements()">
+
+                View
+
+            </button>
+
+
+        </div>
+
+
+
+
+
+
+
+        <div class="card">
+
+
+            <div class="icon">
+                ⚽
+            </div>
+
+
+            <h3>
+                My Sports
+            </h3>
+
+
+            <p>
+                Manage sports information
+            </p>
+
+
+            <button onclick="openSports()">
+
+                View
+
+            </button>
+
+
+        </div>
+
+
+
+
+
+
+
+        <div class="card">
+
+
+            <div class="icon">
+                📊
+            </div>
+
+
+            <h3>
+                Performance
+            </h3>
+
+
+            <p>
+                Track performance
+            </p>
+
+
+            <button onclick="openPerformance()">
+
+                View
+
+            </button>
+
+
+        </div>
+
+
+
+
+
+
+
+        <div class="card">
+
+
+            <div class="icon">
+                🏅
+            </div>
+
+
+            <h3>
+                Tournaments
+            </h3>
+
+
+            <p>
+                Upcoming tournaments
+            </p>
+
+
+            <button onclick="openTournaments()">
+
+                View
+
+            </button>
+
+
+        </div>
+
+
+
+
+
+    </div>
+
+
+</div>
+
+
+
+
+
+
+
+<script>
+
+
+    let user =
+    JSON.parse(localStorage.getItem("user"));
+
+
+
+    if(user==null){
+
+    window.location.href="login.html";
+
+    }
+
+
+
+    document.getElementById("username").innerHTML=user.name;
+
+
+
+
+
+    function openProfile(){
+
+    window.location.href="profile.html";
+
+    }
+
+
+
+    function openAchievements(){
+
+    window.location.href="achievements.html";
+
+    }
+
+
+
+    function openSports(){
+
+    window.location.href="sports.html";
+
+    }
+
+
+
+    function openPerformance(){
+
+    window.location.href="performance.html";
+
+    }
+
+
+
+    function openTournaments(){
+
+    window.location.href="tournaments.html";
+
+    }
+
+
+
+    function logout(){
+
+    localStorage.removeItem("user");
+
+    window.location.href="login.html";
+
+    }
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Add Profile</title>
+
+    <style>
+
+        body{
+
+            margin:0;
+            font-family:Arial;
+            background:#f1f3f6;
+
+        }
+
+
+        .container{
+
+            width:500px;
+            margin:30px auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 15px gray;
+
+        }
+
+
+        h2{
+
+            text-align:center;
+            color:#2874f0;
+
+        }
+
+
+        input,select,textarea{
+
+            width:100%;
+            padding:10px;
+            margin:8px 0;
+            border:1px solid #ccc;
+            border-radius:5px;
+
+        }
+
+
+        button{
+
+            width:100%;
+            padding:12px;
+            background:#2874f0;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+
+        }
+
+
+        button:hover{
+
+            background:#1256c0;
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <h2>
+        Add Athlete Details
+    </h2>
+
+
+
+    <input id="name" placeholder="Enter Name">
+
+
+    <input id="age" type="number" placeholder="Enter Age">
+
+
+
+    <select id="gender">
+
+        <option value="">
+            Select Gender
+        </option>
+
+        <option>
+            Male
+        </option>
+
+        <option>
+            Female
+        </option>
+
+        <option>
+            Other
+        </option>
+
+    </select>
+
+
+
+
+    <input id="phone" placeholder="Enter Phone Number">
+
+
+    <input id="sport" placeholder="Enter Sport">
+
+
+    <input id="category" placeholder="Enter Category">
+
+
+    <input id="position" placeholder="Enter Position">
+
+
+    <input id="experience" type="number" placeholder="Experience">
+
+
+    <textarea id="achievement" placeholder="Achievement"></textarea>
+
+
+
+
+    <button onclick="saveProfile()">
+
+        Save Details
+
+    </button>
+
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+    function saveProfile(){
+
+
+
+    let user =
+    JSON.parse(localStorage.getItem("user"));
+
+
+
+    if(user == null){
+
+
+    alert("Please login first");
+
+
+    window.location.href="login.html";
+
+
+    return;
+
+
+    }
+
+
+
+
+    let name =
+    document.getElementById("name").value.trim();
+
+
+    let age =
+    document.getElementById("age").value.trim();
+
+
+    let gender =
+    document.getElementById("gender").value;
+
+
+    let phone =
+    document.getElementById("phone").value.trim();
+
+
+    let sport =
+    document.getElementById("sport").value.trim();
+
+
+    let category =
+    document.getElementById("category").value.trim();
+
+
+    let position =
+    document.getElementById("position").value.trim();
+
+
+    let experience =
+    document.getElementById("experience").value.trim();
+
+
+    let achievement =
+    document.getElementById("achievement").value.trim();
+
+
+
+
+
+    if(
+    name=="" ||
+    age=="" ||
+    gender=="" ||
+    phone=="" ||
+    sport=="" ||
+    category=="" ||
+    position=="" ||
+    experience==""
+
+    ){
+
+
+    alert("Please fill all details");
+
+
+    return;
+
+
+    }
+
+
+
+
+
+
+    let profile={
+
+
+    name:name,
+
+    age:age,
+
+    gender:gender,
+
+    phone:phone,
+
+    sport:sport,
+
+    category:category,
+
+    position:position,
+
+    experience:experience,
+
+    achievement:achievement,
+
+
+    user:user
+
+
+    };
+
+
+
+
+
+
+    fetch("http://localhost:8080/api/profile",{
+
+
+    method:"POST",
+
+
+    headers:{
+
+
+    "Content-Type":"application/json"
+
+
+    },
+
+
+    body:JSON.stringify(profile)
+
+
+
+    })
+
+
+
+    .then(response=>response.json())
+
+
+
+    .then(data=>{
+
+
+    alert("Details Saved Successfully");
+
+
+    window.location.href="dashboard.html";
+
+
+    })
+
+
+
+    .catch(error=>{
+
+
+    console.log(error);
+
+
+    alert("Error Saving Details");
+
+
+    });
+
+
+
+
+    }
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

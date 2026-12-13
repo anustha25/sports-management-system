@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Tournaments</title>
+
+
+    <style>
+
+        body{
+
+            margin:0;
+            font-family:Arial;
+            background:#f1f3f6;
+
+        }
+
+
+        .navbar{
+
+            background:#2874f0;
+            color:white;
+            padding:20px;
+
+        }
+
+
+
+        .container{
+
+            width:550px;
+
+            margin:40px auto;
+
+            background:white;
+
+            padding:30px;
+
+            border-radius:10px;
+
+            text-align:center;
+
+            box-shadow:0 0 15px gray;
+
+        }
+
+
+
+        .tournament-img{
+
+            width:150px;
+
+            height:150px;
+
+            border-radius:50%;
+
+            object-fit:cover;
+
+        }
+
+
+
+        .card{
+
+            background:#f1f3f6;
+
+            margin:15px;
+
+            padding:15px;
+
+            border-radius:8px;
+
+            text-align:left;
+
+        }
+
+
+
+        .status{
+
+            color:green;
+
+            font-weight:bold;
+
+        }
+
+
+
+        button{
+
+            background:#2874f0;
+
+            color:white;
+
+            border:none;
+
+            padding:12px 25px;
+
+            border-radius:5px;
+
+            cursor:pointer;
+
+            margin-top:20px;
+
+        }
+
+
+    </style>
+
+
+</head>
+
+
+<body>
+
+
+
+<div class="navbar">
+
+    <h2>
+        Sports Management
+    </h2>
+
+</div>
+
+
+
+
+<div class="container">
+
+
+    <img class="tournament-img" src="images/tournament.jpg">
+
+
+
+    <h2>
+        My Tournaments 🏆
+    </h2>
+
+
+
+
+    <div class="card">
+
+        <h3>
+            District Football Championship
+        </h3>
+
+        <p>
+            Year: 2025
+        </p>
+
+        <p>
+            Location: Bhopal
+        </p>
+
+        <p class="status">
+            Completed
+        </p>
+
+    </div>
+
+
+
+
+    <div class="card">
+
+        <h3>
+            State Level Football Tournament
+        </h3>
+
+        <p>
+            Year: 2026
+        </p>
+
+        <p>
+            Location: Madhya Pradesh
+        </p>
+
+        <p class="status">
+            Runner Up
+        </p>
+
+    </div>
+
+
+
+
+    <div class="card">
+
+        <h3>
+            National Sports Event
+        </h3>
+
+        <p>
+            Upcoming Tournament
+        </p>
+
+        <p>
+            Status: Registration Open
+        </p>
+
+    </div>
+
+
+
+
+    <button onclick="back()">
+        Back To Dashboard
+    </button>
+
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+    function back(){
+
+    window.location.href="dashboard.html";
+
+    }
+
+
+</script>
+
+
+
+</body>
+
+</html>
